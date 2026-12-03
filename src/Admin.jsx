@@ -87,9 +87,10 @@ const filteredBookings = bookings.filter((booking) => {
   const search = searchTerm.toLowerCase();
 
   const matchesSearch =
-    booking.customer_name.toLowerCase().includes(search) ||
-    booking.phone.includes(search) ||
-    String(booking.id).includes(search);
+  (booking.customer_name || "").toLowerCase().includes(search) ||
+  (booking.phone || "").includes(search) ||
+  String(booking.id).includes(search) ||
+  String(booking.pincode || "").includes(search);
 
   const matchesStatus =
     statusFilter === "All" || booking.status === statusFilter;
@@ -175,6 +176,7 @@ const exportBookings = () => {
     "Customer Name",
     "Phone",
     "Address",
+    "PIN Code",
     "Service",
     "Pickup Date",
     "Status",
@@ -188,12 +190,14 @@ const exportBookings = () => {
     booking.customer_name,
     booking.phone,
     booking.address,
+    booking.pincode || "",
     booking.service,
     booking.pickup_date,
     booking.status,
     booking.total_amount,
     booking.notes,
     booking.created_at
+    
   ]);
 
   const csvContent = [headers, ...rows]
@@ -352,7 +356,7 @@ const exportBookings = () => {
 
   <input
     type="text"
-    placeholder="Search name, phone or Order ID..."
+    placeholder="Search name, phone, Order ID or PIN Code..."
     value={searchTerm}
     onChange={(e) => setSearchTerm(e.target.value)}
   />
@@ -405,7 +409,7 @@ const exportBookings = () => {
   className="export-bookings-btn"
   onClick={exportBookings}
 >
-  📥 Export Bookings (Excel)
+    📥 Export Bookings (Excel)
 </button>
 
         {loading ? (
@@ -532,6 +536,9 @@ const exportBookings = () => {
             <p><strong>Customer Name:</strong> {selectedBooking.customer_name}</p>
             <p><strong>Phone:</strong> {selectedBooking.phone}</p>
             <p><strong>Address:</strong> {selectedBooking.address}</p>
+            <p>
+  <strong>PIN Code:</strong> {selectedBooking.pincode || "Not Available"}
+</p>
             <p><strong>Service:</strong> {selectedBooking.service}</p>
             <p><strong>Pickup Date:</strong> {selectedBooking.pickup_date}</p>
             <p><strong>Status:</strong> {selectedBooking.status}</p>
@@ -543,6 +550,9 @@ const exportBookings = () => {
                 ? new Date(selectedBooking.created_at).toLocaleString()
                 : "Not available"}
             </p>
+            <p>
+  <strong>PIN Code:</strong> {selectedBooking.pincode || "Not Available"}
+</p>
 
             <button
               className="close-details-btn"
