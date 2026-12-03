@@ -67,7 +67,7 @@ function App() {
     const whatsappNumber = "919771413336";
 
     // WhatsApp message
-    const message = `Hello FreshFold Laundry!
+    const message = `Hello WashHub Laundry!
 
 Order ID: #${orderId}
 Name: ${form.name}
@@ -270,7 +270,7 @@ I want to book laundry pickup.`;
 
           {/* Submit button */}
           <button type="submit" className="btn submit-btn">
-            Book via WhatsApp
+            Book Now
           </button>
         </form>
 
