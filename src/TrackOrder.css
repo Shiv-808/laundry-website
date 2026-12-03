@@ -1,0 +1,211 @@
+
+/* Main tracking page */
+.tracking-page {
+  min-height: 100vh;
+  background: #f0f9ff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  font-family: Arial, sans-serif;
+}
+
+/* Tracking card */
+.tracking-card {
+  width: 100%;
+  max-width: 600px;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading */
+.tracking-card h1 {
+  text-align: center;
+  color: #0f766e;
+  margin-bottom: 10px;
+}
+
+.tracking-subtitle {
+  text-align: center;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* Form */
+.tracking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tracking-form label {
+  font-weight: bold;
+  color: #334155;
+}
+
+.tracking-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.tracking-form input:focus {
+  outline: 2px solid #14b8a6;
+  border-color: #14b8a6;
+}
+
+.tracking-form button {
+  margin-top: 10px;
+  padding: 14px;
+  background: #0f766e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tracking-form button:hover {
+  background: #115e59;
+}
+
+.tracking-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error */
+.tracking-error {
+  margin-top: 20px;
+  padding: 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 8px;
+}
+
+/* Result card */
+.tracking-result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.tracking-result h2 {
+  color: #0f766e;
+  margin-top: 0;
+}
+
+.tracking-result p {
+  margin: 12px 0;
+  color: #334155;
+}
+
+/* Current status */
+.current-status {
+  margin: 20px 0;
+  padding: 15px;
+  background: #ccfbf1;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #115e59;
+}
+
+.current-status span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Timeline */
+.tracking-timeline {
+  margin-top: 25px;
+  padding-left: 5px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 55px;
+  position: relative;
+}
+
+.timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 34px;
+  height: 35px;
+  width: 3px;
+  background: #cbd5e1;
+}
+
+.timeline-item.completed:not(:last-child)::before {
+  background: #0d9488;
+}
+
+.timeline-dot {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #64748b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  z-index: 1;
+}
+
+.timeline-item.completed .timeline-dot {
+  background: #0d9488;
+  color: white;
+}
+
+.timeline-label {
+  color: #64748b;
+}
+
+.timeline-item.completed .timeline-label {
+  color: #0f766e;
+  font-weight: bold;
+}
+
+/* Cancelled order */
+.cancelled-message {
+  padding: 15px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Mobile design */
+@media (max-width: 600px) {
+  .tracking-page {
+    padding: 20px 12px;
+  }
+
+  .tracking-card {
+    padding: 20px;
+  }
+
+  .tracking-card h1 {
+    font-size: 24px;
+  }
+
+  .tracking-result {
+    padding: 15px;
+  }
+}

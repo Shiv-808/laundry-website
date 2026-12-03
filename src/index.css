@@ -1,0 +1,19 @@
+/* Browser ke default margins remove karna */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Website ko screen ki poori width dena */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Horizontal scroll ko prevent karna */
+body {
+  overflow-x: hidden;
+}
