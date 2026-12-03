@@ -1,0 +1,67 @@
+
+.service-area-box {
+  width: 100%;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+  text-align: center;
+}
+
+.service-area-box h2 {
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.service-area-box p {
+  color: #64748b;
+}
+
+.service-area-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.service-area-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+.service-area-input button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.service-available {
+  color: #15803d !important;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+.service-unavailable {
+  color: #dc2626 !important;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+@media (max-width: 500px) {
+  .service-area-input {
+    flex-direction: column;
+  }
+
+  .service-area-input button {
+    width: 100%;
+  }
+}

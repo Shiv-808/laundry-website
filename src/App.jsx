@@ -1,8 +1,11 @@
 import { useState } from "react";
 import "./App.css";
 import { supabase } from "./supabase";
+import ServiceArea from "./ServiceArea";
 
 function App() {
+  const [serviceAvailable, setServiceAvailable] = useState(false);
+  const [pincode, setPincode] = useState("");
   // Booking form ke data ko store karne ke liye
   const [form, setForm] = useState({
     name: "",
@@ -37,6 +40,7 @@ function App() {
         p_address: form.address,
         p_service: form.service,
         p_pickup_date: form.date,
+        p_pincode: pincode,
       }
     );
 
@@ -58,6 +62,7 @@ function App() {
       service: form.service,
       date: form.date,
       address: form.address,
+      pincode: pincode,
     });
 
     // Booking successfully save ho gayi
@@ -75,6 +80,7 @@ Phone: ${form.phone}
 Service: ${form.service}
 Pickup Date: ${form.date}
 Address: ${form.address}
+PIN Code: ${pincode}
 
 I want to book laundry pickup.`;
 
@@ -211,7 +217,13 @@ I want to book laundry pickup.`;
         <p className="section-subtitle">
           Fill in the details to book your laundry
         </p>
-
+        <ServiceArea
+  onAvailabilityChange={(available, pin) => {
+    setServiceAvailable(available);
+    setPincode(available ? pin : "");
+  }}
+/>
+        {serviceAvailable ? (
         <form onSubmit={handleSubmit} className="booking-form">
           {/* Customer name */}
           <label>Your Name</label>
@@ -272,7 +284,13 @@ I want to book laundry pickup.`;
           <button type="submit" className="btn submit-btn">
             Book Now
           </button>
-        </form>
+                  </form>
+        ) : (
+          <p className="check-first-message">
+            Please check your PIN Code before booking.
+          </p>
+        )}
+        
 
         {/* Booking successful confirmation */}
         {successBooking && (
@@ -298,6 +316,10 @@ I want to book laundry pickup.`;
               </p>
               <p>
                 <strong>Phone:</strong> {successBooking.phone}
+
+                <p>
+  <strong>PIN Code:</strong> {successBooking.pincode}
+</p>
               </p>
             </div>
 
@@ -307,7 +329,9 @@ I want to book laundry pickup.`;
 
             <a
               href={`https://wa.me/91${successBooking.phone.replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(
-                `Hello! My laundry booking is confirmed.\nOrder ID: #${successBooking.id}\nName: ${successBooking.name}\nService: ${successBooking.service}\nPickup Date: ${successBooking.date}\nPhone: ${successBooking.phone}`
+                `Hello! My laundry booking is confirmed.\nOrder ID: #${successBooking.id}\nName: ${successBooking.name}\nService: ${successBooking.service}\nPickup Date: ${successBooking.date}
+                PIN Code: ${successBooking.pincode}
+                \nPhone: ${successBooking.phone}`
               )}`}
               target="_blank"
               rel="noreferrer"

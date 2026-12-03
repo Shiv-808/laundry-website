@@ -403,3 +403,13 @@ footer p {
     font-size: 28px;
   }
 }
+
+.check-first-message {
+  text-align: center;
+  color: #dc2626;
+  font-weight: bold;
+  margin: 20px 0;
+  padding: 15px;
+  background: #fef2f2;
+  border-radius: 8px;
+}
